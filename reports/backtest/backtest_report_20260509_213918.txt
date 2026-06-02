@@ -1,0 +1,76 @@
+============================================================
+  Yug Production Readiness Report — 5-Year Backtest
+============================================================
+  Run Date : 2026-05-09 21:39:18
+  Period   : 2020-01-01  →  2024-12-30
+  Markets  : NIFTY_INDEX, BANKNIFTY_INDEX, SENSEX_INDEX
+  Total Days: 3,855
+  Mode     : DEGRADED (launch config)
+
+════════════════════════════════════════════════════════════
+  HEADLINE METRICS  ← must all be GREEN to ship
+════════════════════════════════════════════════════════════
+  Metric                                     Target    Actual  Status
+  ────────────────────────────────────────────────────────
+  Overall directional accuracy                ≥ 60%     47.1%  ✗
+  Stand Aside avoidance value               ≥ +0.5%    -0.88%  ✗
+  Comfort range hit rate                      ≥ 75%     75.7%  ✓
+  Strength monotonicity                    required        NO  ✗
+  Guardian EW precision                       ≥ 70%      0.0%  ✗
+  Guardian EW recall (vol events)             ≥ 80%      0.0%  ✗
+  False alarm rate per day                    ≤ 0.5     0.000  ✓
+  Signal state distribution sanity         ~25% each  B:3% Be:85% N:13% SA:0%  ✗
+
+════════════════════════════════════════════════════════════
+  DETAILED BREAKDOWNS
+════════════════════════════════════════════════════════════
+
+  Per-Year Directional Accuracy:
+  Year       Days    Accuracy   Comfort Hit    SA %
+  ──────────────────────────────────────────────
+  2020(COVID stress)         774      50.4%        64.1%   0.0%
+  2021(bull market)          771      49.7%        86.0%   0.0%
+  2022(rate cycle)           768      48.0%        72.4%   0.0%
+  2023(choppy)               768      42.7%        80.1%   0.0%
+  2024(election)             774      44.7%        76.1%   0.0%
+
+  Per-Regime Directional Accuracy:
+  Regime             Days    Accuracy   Comfort Hit
+  ────────────────────────────────────────────────
+  COMPRESSION        1185      48.8%        88.9%
+  NORMAL             1422      44.2%        79.5%
+  EXPANSION           930      48.9%        62.2%
+  PANIC               318      48.4%        49.4%
+
+  Per-State Performance:
+  State           Days   Accuracy   Avg Correct Ret   Avg Wrong Ret
+  ──────────────────────────────────────────────────────────────
+  BULLISH           97     43.3%          +0.911%        -0.733%
+  BEARISH         3273     44.8%          -0.940%        +0.873%
+  NEUTRAL          485     63.7%          -0.000%        +0.329%
+  STAND_ASIDE        0          —  avoidance: +0.000%
+
+  Strength Band Accuracy (monotonicity check):
+  Bucket          Count    Accuracy
+  ──────────────────────────────────
+  STRONG             70      48.6%
+  VERY_STRONG      3785      47.1%
+
+════════════════════════════════════════════════════════════
+  GATE DECISION
+════════════════════════════════════════════════════════════
+  Checks passed: 2/8
+
+  ✗ RECALIBRATION REQUIRED — return to Checkpoint 04
+
+  Specific issues:
+    • Directional accuracy 47.1% < 60% target — recalibrate engine weights
+    • SA avoidance value -0.882% < 0.5% — tune STAND_ASIDE instability threshold
+    • Guardian precision 0.0% < 70% — tune instability threshold
+    • Guardian recall 0.0% < 80% — lower detection threshold
+    • Strength not monotonic — check SAV weighting and signal_confidence computation
+    • Distribution skewed: {'BULLISH': 0.0251621271076524, 'BEARISH': 0.8490272373540856, 'NEUTRAL': 0.125810635538262, 'STAND_ASIDE': 0.0} — check derive_signal_state thresholds
+
+  Founder Sign-Off: ____________________ Date: __________
+
+============================================================

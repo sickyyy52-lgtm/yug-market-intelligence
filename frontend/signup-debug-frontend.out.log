@@ -1,0 +1,14 @@
+
+> yug@1.0.0 dev
+> vite --host 127.0.0.1 --port 5173
+
+
+  [32m[1mVITE[22m v5.4.21[39m  [2mready in [0m[1m1090[22m[2m[0m ms[22m
+
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m5173[22m/[39m
+[2m4:32:25 PM[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/App.tsx, /src/screens/Onboarding.tsx, /src/screens/Profile.tsx, /src/screens/Signup.tsx, /src/screens/TradePlanner.tsx, /src/screens/Login.tsx, /src/components/layout/AppShell.tsx, /src/screens/Clarity.tsx, /src/screens/ForgotPassword.tsx, /src/screens/Understanding.tsx, /src/screens/DailyBrief.tsx, /src/components/ui/NavBar.tsx, /src/components/ui/MarketTabs.tsx, /src/screens/AdminRotateToken.tsx, /src/market_session/MarketSessionProvider.tsx[22m
+[2m4:32:41 PM[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/screens/Signup.tsx, /src/styles/globals.css[22m
+[2m4:32:46 PM[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/screens/Login.tsx, /src/styles/globals.css[22m
+[2m4:32:59 PM[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/ui/NavBar.tsx, /src/styles/globals.css[22m
+[2m4:33:11 PM[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/screens/Onboarding.tsx, /src/styles/globals.css[22m
+[2m4:33:17 PM[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/App.tsx, /src/styles/globals.css[22m

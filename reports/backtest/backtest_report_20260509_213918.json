@@ -1,0 +1,133 @@
+{
+  "market_ids": [
+    "NIFTY_INDEX",
+    "BANKNIFTY_INDEX",
+    "SENSEX_INDEX"
+  ],
+  "period_start": "2020-01-01",
+  "period_end": "2024-12-30",
+  "total_days": 3855,
+  "headline": {
+    "directional_accuracy": 0.4711,
+    "stand_aside_avoidance": -0.0088,
+    "comfort_range_hit_rate": 0.7572,
+    "strength_monotonic": false,
+    "guardian_precision": 0.0,
+    "guardian_recall": 0.0,
+    "false_alarm_rate": 0.0,
+    "signal_distribution": {
+      "BULLISH": 0.0252,
+      "BEARISH": 0.849,
+      "NEUTRAL": 0.1258,
+      "STAND_ASIDE": 0.0
+    }
+  },
+  "headline_pass": {
+    "directional_accuracy": false,
+    "stand_aside_avoidance": false,
+    "comfort_range_hit_rate": true,
+    "strength_monotonicity": false,
+    "guardian_precision": false,
+    "guardian_recall": false,
+    "false_alarm_rate": true,
+    "distribution_sanity": false
+  },
+  "all_pass": false,
+  "per_year": {
+    "2020": {
+      "total_days": 774,
+      "directional_accuracy": 0.5038759689922481,
+      "comfort_hit_rate": 0.6408268733850129,
+      "stand_aside_pct": 0.0
+    },
+    "2021": {
+      "total_days": 771,
+      "directional_accuracy": 0.496757457846952,
+      "comfort_hit_rate": 0.8599221789883269,
+      "stand_aside_pct": 0.0
+    },
+    "2022": {
+      "total_days": 768,
+      "directional_accuracy": 0.48046875,
+      "comfort_hit_rate": 0.7239583333333334,
+      "stand_aside_pct": 0.0
+    },
+    "2023": {
+      "total_days": 768,
+      "directional_accuracy": 0.4270833333333333,
+      "comfort_hit_rate": 0.80078125,
+      "stand_aside_pct": 0.0
+    },
+    "2024": {
+      "total_days": 774,
+      "directional_accuracy": 0.4470284237726098,
+      "comfort_hit_rate": 0.7609819121447028,
+      "stand_aside_pct": 0.0
+    }
+  },
+  "per_regime": {
+    "COMPRESSION": {
+      "count": 1185,
+      "directional_accuracy": 0.4877637130801688,
+      "comfort_hit_rate": 0.889451476793249
+    },
+    "NORMAL": {
+      "count": 1422,
+      "directional_accuracy": 0.44233473980309423,
+      "comfort_hit_rate": 0.7946554149085795
+    },
+    "EXPANSION": {
+      "count": 930,
+      "directional_accuracy": 0.489247311827957,
+      "comfort_hit_rate": 0.621505376344086
+    },
+    "PANIC": {
+      "count": 318,
+      "directional_accuracy": 0.48427672955974843,
+      "comfort_hit_rate": 0.4937106918238994
+    }
+  },
+  "per_state": {
+    "BULLISH": {
+      "count": 97,
+      "accuracy": 0.433,
+      "comfort_hit_rate": 0.7216,
+      "avg_correct_return": 0.00911,
+      "avg_wrong_return": -0.007325,
+      "avoidance_value": 0.0
+    },
+    "BEARISH": {
+      "count": 3273,
+      "accuracy": 0.4476,
+      "comfort_hit_rate": 0.7479,
+      "avg_correct_return": -0.0094,
+      "avg_wrong_return": 0.00873,
+      "avoidance_value": 0.0
+    },
+    "NEUTRAL": {
+      "count": 485,
+      "accuracy": 0.6371,
+      "comfort_hit_rate": 0.8268,
+      "avg_correct_return": -1e-06,
+      "avg_wrong_return": 0.003286,
+      "avoidance_value": 0.0
+    },
+    "STAND_ASIDE": {
+      "count": 0,
+      "accuracy": 0.0,
+      "comfort_hit_rate": 0.0,
+      "avg_correct_return": 0.0,
+      "avg_wrong_return": 0.0,
+      "avoidance_value": 0.0
+    }
+  },
+  "gate_issues": [
+    "Directional accuracy 47.1% < 60% target \u2014 recalibrate engine weights",
+    "SA avoidance value -0.882% < 0.5% \u2014 tune STAND_ASIDE instability threshold",
+    "Guardian precision 0.0% < 70% \u2014 tune instability threshold",
+    "Guardian recall 0.0% < 80% \u2014 lower detection threshold",
+    "Strength not monotonic \u2014 check SAV weighting and signal_confidence computation",
+    "Distribution skewed: {'BULLISH': 0.0251621271076524, 'BEARISH': 0.8490272373540856, 'NEUTRAL': 0.125810635538262, 'STAND_ASIDE': 0.0} \u2014 check derive_signal_state thresholds"
+  ],
+  "run_timestamp": "2026-05-09T21:39:18.614617"
+}

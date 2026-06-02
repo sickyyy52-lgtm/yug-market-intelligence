@@ -1,0 +1,26 @@
+# Copy this file to terraform.tfvars and fill in values before running plan/apply.
+# NEVER commit terraform.tfvars to git — it is in .gitignore.
+
+aws_region  = "ap-south-1"
+environment = "production"
+app_name    = "yug"
+
+# Domain
+domain_name                  = "yug.arthaura.in"
+api_domain_name              = "api.yug.arthaura.in"
+acm_certificate_arn          = "arn:aws:acm:us-east-1:ACCOUNT_ID:certificate/..."  # us-east-1 for CloudFront
+acm_certificate_arn_regional = "arn:aws:acm:ap-south-1:ACCOUNT_ID:certificate/..." # ap-south-1 for ALB
+
+# ECS
+api_image_tag     = "latest"
+api_cpu           = 512
+api_memory        = 1024
+api_desired_count = 2
+
+# RDS
+db_instance_class    = "db.t4g.medium"
+db_allocated_storage = 50
+db_name              = "igrix"
+
+# Redis
+redis_node_type = "cache.t4g.small"

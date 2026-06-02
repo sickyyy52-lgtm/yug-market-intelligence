@@ -1,0 +1,149 @@
+# Yug V1 — Render Blueprint
+#
+# What this provisions:
+#   1. yug-api       — FastAPI web service (Docker)         ~$7/mo (Starter)
+#   2. yug-redis     — Managed Redis (Key-Value)            ~$7/mo (Starter)
+#   3. yug-frontend  — Static site for the PWA              ~$0    (Free)
+#                                                           ─────
+#                                                           ~$14/mo
+#
+# To deploy:
+#   1. Push this file to GitHub on the main branch
+#   2. On Render dashboard → "New" → "Blueprint" → connect this repo
+#   3. Render auto-creates all 3 services from this file
+#   4. Set the secret env vars marked `sync: false` below (Render prompts you)
+#   5. Done — every git push to main triggers an auto-deploy
+
+services:
+  # ── 1. Backend API (FastAPI + APScheduler + background loops) ──────────────
+  - type: web
+    name: yug-api
+    runtime: docker
+    plan: starter             # 0.5 CPU, 512 MB — enough for beta
+    region: singapore         # Closest to India for low Dhan WS latency
+    branch: main
+    rootDir: .
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: true
+
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: LOG_LEVEL
+        value: INFO
+      - key: PORT
+        value: 10000          # Render's convention
+
+      # ── Redis (auto-linked from the yug-redis service below) ──────────────
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: yug-redis
+          property: connectionString
+
+      # ── Admin identity (defaults are safe; override only if you want) ─────
+      - key: ADMIN_EMAIL
+        value: adityashelar1206@gmail.com
+      - key: ADMIN_DEFAULT_PASSWORD
+        sync: false           # Set in Render dashboard. Default: YugAdmin2026!
+
+      # ── Dhan HQ — set after creating your Dhan account ────────────────────
+      - key: DHAN_CLIENT_ID
+        sync: false           # e.g. "1100123456"
+      - key: DHAN_ACCESS_TOKEN
+        sync: false           # First-day bootstrap; Redis takes over on rotation
+
+      # ── Gemini (Google AI Studio) — free key at aistudio.google.com/apikey ─
+      - key: GEMINI_API_KEY
+        sync: false           # If unset, system uses static fallback content
+
+      # ── JWT signing — generate with: openssl genrsa -out private.pem 2048 ─
+      - key: JWT_PRIVATE_KEY_PEM
+        sync: false
+      - key: JWT_PUBLIC_KEY_PEM
+        sync: false
+
+      # ── Web Push (VAPID) — generate with `npx web-push generate-vapid-keys` ─
+      - key: VAPID_PRIVATE_KEY
+        sync: false
+      - key: VAPID_PUBLIC_KEY
+        sync: false
+      - key: VAPID_SUBJECT
+        value: mailto:adityashelar1206@gmail.com
+
+      # ── Email delivery (SendGrid free tier: 100/day) ──────────────────────
+      - key: SENDGRID_API_KEY
+        sync: false
+      - key: SENDGRID_FROM_EMAIL
+        value: noreply@arthaura.in   # Change to your verified sender
+
+      # ── Error tracking (optional) ─────────────────────────────────────────
+      - key: SENTRY_DSN
+        sync: false
+
+      # ── CORS — must list your frontend domain(s) ──────────────────────────
+      - key: CORS_ORIGINS
+        sync: false           # e.g. "https://yug.app,https://www.yug.app"
+
+      # ── Live feed enablement ──────────────────────────────────────────────
+      - key: ENABLE_LIVE_FEED
+        value: "true"         # Set to false to run with dev_seeder only
+
+      # ── Behaviour tuning (safe defaults; override only if you know why) ───
+      - key: FEED_STALE_AFTER_SEC
+        value: "60"
+      - key: EVENT_BLACKOUT_BEFORE_MIN
+        value: "15"
+      - key: EVENT_BLACKOUT_AFTER_MIN
+        value: "15"
+      - key: DEV_AUTO_VERIFY
+        value: "false"        # MUST be false in production
+
+  # ── 2. Frontend PWA (Vite build → Render static site) ──────────────────────
+  - type: web
+    name: yug-frontend
+    runtime: static
+    branch: main
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    autoDeploy: true
+
+    # SPA routing — every unmatched path serves index.html so client-side
+    # routing works for /clarity, /brief, /settings/dhan-token, etc.
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+
+    # Service worker must not be cached by the CDN
+    headers:
+      - path: /sw.js
+        name: Cache-Control
+        value: no-store, no-cache, must-revalidate
+      - path: /manifest.webmanifest
+        name: Cache-Control
+        value: no-cache
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+
+    envVars:
+      # The Vite build embeds this. Update via `Manual Deploy` if you change domains.
+      - key: VITE_API_BASE_URL
+        sync: false           # e.g. "https://api.yug.app" (NO trailing slash, NO /api/v1)
+
+# ── 3. Managed Redis ────────────────────────────────────────────────────────
+databases:
+  - name: yug-redis
+    plan: starter             # 256 MB — plenty for beta (signal cache, audit, news)
+    region: singapore
+    ipAllowList: []           # Empty = private network only (recommended)

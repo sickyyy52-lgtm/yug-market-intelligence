@@ -1,0 +1,1162 @@
+JWT_PRIVATE_KEY not configured — generating ephemeral RSA key. Tokens will NOT survive restarts. Set JWT_PRIVATE_KEY for production.
+VAPID_PRIVATE_KEY not configured — generating ephemeral key. Push subscriptions will break on restart. Set VAPID_PRIVATE_KEY for production.
+INFO:     Started server process [29552]
+INFO:     Waiting for application startup.
+INFO:services.yug_api.user_store:user_store: repaired legacy user record user_id=f3c8a91a-7b2f-4a1a-b4d8-ff726710b0ec email=adityashelar1206@gmail.com fields=full_name, phone_number
+INFO:services.yug_api.main:admin: ensured admin user adityashelar1206@gmail.com
+INFO:services.yug_api.main:market_session: stability + historian + greeks + audit + feed_health configured
+INFO:services.yug_api.main:market_session: current state = LIVE
+INFO:services.yug_api.main:Yug API started — engine pipeline running
+INFO:services.yug_api.main:dhan_feed: DHAN_CLIENT_ID not set — live feed disabled (dev mode)
+INFO:apscheduler.scheduler:Adding job tentatively -- it will be properly scheduled when the scheduler starts
+INFO:apscheduler.scheduler:Adding job tentatively -- it will be properly scheduled when the scheduler starts
+INFO:apscheduler.scheduler:Adding job tentatively -- it will be properly scheduled when the scheduler starts
+INFO:apscheduler.scheduler:Adding job tentatively -- it will be properly scheduled when the scheduler starts
+INFO:apscheduler.scheduler:Adding job tentatively -- it will be properly scheduled when the scheduler starts
+INFO:apscheduler.scheduler:Adding job tentatively -- it will be properly scheduled when the scheduler starts
+INFO:apscheduler.scheduler:Adding job tentatively -- it will be properly scheduled when the scheduler starts
+INFO:apscheduler.scheduler:Adding job tentatively -- it will be properly scheduled when the scheduler starts
+INFO:apscheduler.scheduler:Adding job tentatively -- it will be properly scheduled when the scheduler starts
+INFO:apscheduler.scheduler:Adding job tentatively -- it will be properly scheduled when the scheduler starts
+INFO:apscheduler.scheduler:Adding job tentatively -- it will be properly scheduled when the scheduler starts
+INFO:apscheduler.scheduler:Added job "_push_daily_brief" to job store "default"
+INFO:apscheduler.scheduler:Added job "lifespan.<locals>._remind_dhan_token_rotation" to job store "default"
+INFO:apscheduler.scheduler:Added job "lifespan.<locals>._freeze_all_markets" to job store "default"
+INFO:apscheduler.scheduler:Added job "lifespan.<locals>._snapshot_day" to job store "default"
+INFO:apscheduler.scheduler:Added job "lifespan.<locals>._snapshot_week" to job store "default"
+INFO:apscheduler.scheduler:Added job "lifespan.<locals>._fetch_cues_for_today" to job store "default"
+INFO:apscheduler.scheduler:Added job "lifespan.<locals>._fetch_news_for_today" to job store "default"
+INFO:apscheduler.scheduler:Added job "lifespan.<locals>._fetch_news_for_today" to job store "default"
+INFO:apscheduler.scheduler:Added job "lifespan.<locals>._fetch_cues_for_today" to job store "default"
+INFO:apscheduler.scheduler:Added job "lifespan.<locals>._sample_eod_iv" to job store "default"
+INFO:apscheduler.scheduler:Added job "lifespan.<locals>._generate_daily_insights" to job store "default"
+INFO:apscheduler.scheduler:Scheduler started
+INFO:services.yug_api.main:push: daily brief scheduler started (fires 03:00 UTC / 08:30 IST)
+INFO:services.yug_api.main:market_session: close-freeze hook scheduled (fires 10:00 UTC / 15:30 IST)
+INFO:services.yug_api.dhan_chain_cache:dhan_chain_cache: refresh loop started (interval=60s)
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8010 (Press CTRL+C to quit)
+INFO:httpx:HTTP Request: GET https://www.thehindubusinessline.com/markets/feeder/default.rss "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://www.moneycontrol.com/rss/marketreports.xml "HTTP/1.1 403 Forbidden"
+INFO:httpx:HTTP Request: GET https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://www.livemint.com/rss/markets "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://www.livemint.com/rss/companies "HTTP/1.1 200 OK"
+INFO:services.yug_api.historian.news_rss:news_rss: 4/5 sources OK \u2192 12 unique headlines
+INFO:services.yug_api.main:news_rss: stored 12 headlines for 2026-06-01
+INFO:yug.audit:login
+INFO:services.yug_api.routers.auth:AUTH_DEBUG login_lookup email=adityashelar1206@gmail.com user_exists=True email_verified=True stored_hash_exists=True redis_index_key=user_email:adityashelar1206@gmail.com user_key=user:f3c8a91a-7b2f-4a1a-b4d8-ff726710b0ec
+INFO:services.yug_api.routers.auth:AUTH_DEBUG password_check email=adityashelar1206@gmail.com password_match=True
+INFO:yug.audit:login
+INFO:yug.audit:login
+INFO:apscheduler.executors.default:Running job "lifespan.<locals>._freeze_all_markets (trigger: cron[day_of_week='mon-fri', hour='10', minute='0'], next run at: 2026-06-02 10:00:00 UTC)" (scheduled at 2026-06-01 10:00:00+00:00)
+ERROR:services.yug_api.umsv_store:UMSVStore.freeze_current(NIFTY_INDEX) failed
+Traceback (most recent call last):
+  File "C:\Users\Len\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\windows_events.py", line 462, in finish_socket_func
+    return ov.getresult()
+           ^^^^^^^^^^^^^^
+OSError: [WinError 64] The specified network name is no longer available
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\connection.py", line 525, in can_read_destructive
+    return await self._parser.can_read_destructive()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\_parsers\hiredis.py", line 184, in can_read_destructive
+    return await self.read_from_socket()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\_parsers\hiredis.py", line 189, in read_from_socket
+    buffer = await self._stream.read(self._read_size)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\streams.py", line 694, in read
+    raise self._exception
+  File "C:\Users\Len\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\proactor_events.py", line 286, in _loop_reading
+    length = fut.result()
+             ^^^^^^^^^^^^
+  File "C:\Users\Len\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\windows_events.py", line 803, in _poll
+    value = callback(transferred, key, ov)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\windows_events.py", line 466, in finish_socket_func
+    raise ConnectionResetError(*exc.args)
+ConnectionResetError: [WinError 64] The specified network name is no longer available
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\connection.py", line 1139, in ensure_connection
+    if await connection.can_read_destructive():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\connection.py", line 529, in can_read_destructive
+    raise ConnectionError(f"Error while reading from {host_error}: {e.args}")
+redis.exceptions.ConnectionError: Error while reading from localhost:6379: (22, 'The specified network name is no longer available', None, 64, None)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\services\yug_api\umsv_store.py", line 205, in freeze_current
+    existing_raw = await self._redis.get(f"umsv:{market_id}")
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\client.py", line 641, in execute_command
+    conn = self.connection or await pool.get_connection()
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\connection.py", line 1100, in get_connection
+    await self.ensure_connection(connection)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\connection.py", line 1143, in ensure_connection
+    await connection.connect()
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\connection.py", line 298, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error 22 connecting to localhost:6379. The remote computer refused the network connection.
+ERROR:services.yug_api.umsv_store:UMSVStore.freeze_current(BANKNIFTY_INDEX) failed
+Traceback (most recent call last):
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\connection.py", line 290, in connect
+    await self.retry.call_with_retry(
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\retry.py", line 59, in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\connection.py", line 723, in _connect
+    reader, writer = await asyncio.open_connection(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\streams.py", line 48, in open_connection
+    transport, _ = await loop.create_connection(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py", line 1137, in create_connection
+    raise exceptions[0]
+  File "C:\Users\Len\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py", line 1107, in create_connection
+    sock = await self._connect_sock(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py", line 1010, in _connect_sock
+    await self.sock_connect(sock, address)
+  File "C:\Users\Len\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\proactor_events.py", line 729, in sock_connect
+    return await self._proactor.connect(sock, address)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\windows_events.py", line 803, in _poll
+    value = callback(transferred, key, ov)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\windows_events.py", line 599, in finish_connect
+    ov.getresult()
+ConnectionRefusedError: [WinError 1225] The remote computer refused the network connection
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\services\yug_api\umsv_store.py", line 205, in freeze_current
+    existing_raw = await self._redis.get(f"umsv:{market_id}")
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\client.py", line 641, in execute_command
+    conn = self.connection or await pool.get_connection()
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\connection.py", line 1100, in get_connection
+    await self.ensure_connection(connection)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\connection.py", line 1133, in ensure_connection
+    await connection.connect()
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\connection.py", line 298, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error 22 connecting to localhost:6379. The remote computer refused the network connection.
+ERROR:services.yug_api.umsv_store:UMSVStore.freeze_current(SENSEX_INDEX) failed
+Traceback (most recent call last):
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\connection.py", line 290, in connect
+    await self.retry.call_with_retry(
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\retry.py", line 59, in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\connection.py", line 723, in _connect
+    reader, writer = await asyncio.open_connection(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\streams.py", line 48, in open_connection
+    transport, _ = await loop.create_connection(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py", line 1137, in create_connection
+    raise exceptions[0]
+  File "C:\Users\Len\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py", line 1107, in create_connection
+    sock = await self._connect_sock(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py", line 1010, in _connect_sock
+    await self.sock_connect(sock, address)
+  File "C:\Users\Len\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\proactor_events.py", line 729, in sock_connect
+    return await self._proactor.connect(sock, address)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\windows_events.py", line 803, in _poll
+    value = callback(transferred, key, ov)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\windows_events.py", line 599, in finish_connect
+    ov.getresult()
+ConnectionRefusedError: [WinError 1225] The remote computer refused the network connection
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\services\yug_api\umsv_store.py", line 205, in freeze_current
+    existing_raw = await self._redis.get(f"umsv:{market_id}")
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\client.py", line 641, in execute_command
+    conn = self.connection or await pool.get_connection()
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\connection.py", line 1100, in get_connection
+    await self.ensure_connection(connection)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\connection.py", line 1133, in ensure_connection
+    await connection.connect()
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\connection.py", line 298, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error 22 connecting to localhost:6379. The remote computer refused the network connection.
+INFO:services.yug_api.main:market_session: 15:30 IST — frozen all market signals for weekend safety
+INFO:apscheduler.executors.default:Job "lifespan.<locals>._freeze_all_markets (trigger: cron[day_of_week='mon-fri', hour='10', minute='0'], next run at: 2026-06-02 10:00:00 UTC)" executed successfully
+ERROR:    Exception in ASGI application
+  + Exception Group Traceback (most recent call last):
+  |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_utils.py", line 87, in collapse_excgroups
+  |     yield
+  |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\base.py", line 190, in __call__
+  |     async with anyio.create_task_group() as task_group:
+  |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\anyio\_backends\_asyncio.py", line 799, in __aexit__
+  |     raise BaseExceptionGroup(
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 411, in run_asgi
+    |     result = await app(  # type: ignore[func-returns-value]
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 69, in __call__
+    |     return await self.app(scope, receive, send)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\fastapi\applications.py", line 1054, in __call__
+    |     await super().__call__(scope, receive, send)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\applications.py", line 123, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    |     raise exc
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    |     await self.app(scope, receive, _send)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\prometheus_fastapi_instrumentator\middleware.py", line 177, in __call__
+    |     raise exc
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\prometheus_fastapi_instrumentator\middleware.py", line 175, in __call__
+    |     await self.app(scope, receive, send_wrapper)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\cors.py", line 85, in __call__
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\base.py", line 189, in __call__
+    |     with collapse_excgroups():
+    |          ^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\contextlib.py", line 158, in __exit__
+    |     self.gen.throw(value)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_utils.py", line 93, in collapse_excgroups
+    |     raise exc
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\base.py", line 191, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\services\yug_api\middleware\security_headers.py", line 83, in dispatch
+    |     response = await call_next(request)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\base.py", line 165, in call_next
+    |     raise app_exc
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\base.py", line 151, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\exceptions.py", line 65, in __call__
+    |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\routing.py", line 756, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\routing.py", line 776, in app
+    |     await route.handle(scope, receive, send)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\routing.py", line 297, in handle
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\routing.py", line 77, in app
+    |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\routing.py", line 72, in app
+    |     response = await func(request)
+    |                ^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\fastapi\routing.py", line 278, in app
+    |     raw_response = await run_endpoint_function(
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\fastapi\routing.py", line 191, in run_endpoint_function
+    |     return await dependant.call(**values)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\services\yug_api\routers\auth.py", line 144, in signup
+    |     await _enforce_signup_ip_limit(request)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\services\yug_api\routers\auth.py", line 94, in _enforce_signup_ip_limit
+    |     allowed, _, reset_ts = await check_rate_limit(
+    |                            ^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\services\yug_api\middleware\rate_limit.py", line 82, in check_rate_limit
+    |     results = await pipe.execute()
+    |               ^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\client.py", line 1567, in execute
+    |     conn = await self.connection_pool.get_connection()
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\connection.py", line 1100, in get_connection
+    |     await self.ensure_connection(connection)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\connection.py", line 1133, in ensure_connection
+    |     await connection.connect()
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\connection.py", line 298, in connect
+    |     raise ConnectionError(self._error_message(e))
+    | redis.exceptions.ConnectionError: Error 22 connecting to localhost:6379. The remote computer refused the network connection.
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 411, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 69, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\fastapi\applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\applications.py", line 123, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\prometheus_fastapi_instrumentator\middleware.py", line 177, in __call__
+    raise exc
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\prometheus_fastapi_instrumentator\middleware.py", line 175, in __call__
+    await self.app(scope, receive, send_wrapper)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\cors.py", line 85, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\base.py", line 189, in __call__
+    with collapse_excgroups():
+         ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_utils.py", line 93, in collapse_excgroups
+    raise exc
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\base.py", line 191, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\services\yug_api\middleware\security_headers.py", line 83, in dispatch
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\base.py", line 165, in call_next
+    raise app_exc
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\base.py", line 151, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\exceptions.py", line 65, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\routing.py", line 756, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\routing.py", line 776, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\routing.py", line 297, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\routing.py", line 77, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\routing.py", line 72, in app
+    response = await func(request)
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\fastapi\routing.py", line 278, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\fastapi\routing.py", line 191, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\services\yug_api\routers\auth.py", line 144, in signup
+    await _enforce_signup_ip_limit(request)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\services\yug_api\routers\auth.py", line 94, in _enforce_signup_ip_limit
+    allowed, _, reset_ts = await check_rate_limit(
+                           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\services\yug_api\middleware\rate_limit.py", line 82, in check_rate_limit
+    results = await pipe.execute()
+              ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\client.py", line 1567, in execute
+    conn = await self.connection_pool.get_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\connection.py", line 1100, in get_connection
+    await self.ensure_connection(connection)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\connection.py", line 1133, in ensure_connection
+    await connection.connect()
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\connection.py", line 298, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error 22 connecting to localhost:6379. The remote computer refused the network connection.
+ERROR:    Exception in ASGI application
+  + Exception Group Traceback (most recent call last):
+  |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_utils.py", line 87, in collapse_excgroups
+  |     yield
+  |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\base.py", line 190, in __call__
+  |     async with anyio.create_task_group() as task_group:
+  |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\anyio\_backends\_asyncio.py", line 799, in __aexit__
+  |     raise BaseExceptionGroup(
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 411, in run_asgi
+    |     result = await app(  # type: ignore[func-returns-value]
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 69, in __call__
+    |     return await self.app(scope, receive, send)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\fastapi\applications.py", line 1054, in __call__
+    |     await super().__call__(scope, receive, send)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\applications.py", line 123, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    |     raise exc
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    |     await self.app(scope, receive, _send)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\prometheus_fastapi_instrumentator\middleware.py", line 177, in __call__
+    |     raise exc
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\prometheus_fastapi_instrumentator\middleware.py", line 175, in __call__
+    |     await self.app(scope, receive, send_wrapper)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\cors.py", line 85, in __call__
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\base.py", line 189, in __call__
+    |     with collapse_excgroups():
+    |          ^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\contextlib.py", line 158, in __exit__
+    |     self.gen.throw(value)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_utils.py", line 93, in collapse_excgroups
+    |     raise exc
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\base.py", line 191, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\services\yug_api\middleware\security_headers.py", line 83, in dispatch
+    |     response = await call_next(request)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\base.py", line 165, in call_next
+    |     raise app_exc
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\base.py", line 151, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\exceptions.py", line 65, in __call__
+    |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\routing.py", line 756, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\routing.py", line 776, in app
+    |     await route.handle(scope, receive, send)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\routing.py", line 297, in handle
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\routing.py", line 77, in app
+    |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\routing.py", line 72, in app
+    |     response = await func(request)
+    |                ^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\fastapi\routing.py", line 278, in app
+    |     raw_response = await run_endpoint_function(
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\fastapi\routing.py", line 191, in run_endpoint_function
+    |     return await dependant.call(**values)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\services\yug_api\routers\auth.py", line 181, in login
+    |     await _enforce_login_ip_limit(request)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\services\yug_api\routers\auth.py", line 114, in _enforce_login_ip_limit
+    |     allowed, _, reset_ts = await check_rate_limit(
+    |                            ^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\services\yug_api\middleware\rate_limit.py", line 82, in check_rate_limit
+    |     results = await pipe.execute()
+    |               ^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\client.py", line 1567, in execute
+    |     conn = await self.connection_pool.get_connection()
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\connection.py", line 1100, in get_connection
+    |     await self.ensure_connection(connection)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\connection.py", line 1133, in ensure_connection
+    |     await connection.connect()
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\connection.py", line 298, in connect
+    |     raise ConnectionError(self._error_message(e))
+    | redis.exceptions.ConnectionError: Error 22 connecting to localhost:6379. The remote computer refused the network connection.
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 411, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 69, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\fastapi\applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\applications.py", line 123, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\prometheus_fastapi_instrumentator\middleware.py", line 177, in __call__
+    raise exc
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\prometheus_fastapi_instrumentator\middleware.py", line 175, in __call__
+    await self.app(scope, receive, send_wrapper)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\cors.py", line 85, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\base.py", line 189, in __call__
+    with collapse_excgroups():
+         ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_utils.py", line 93, in collapse_excgroups
+    raise exc
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\base.py", line 191, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\services\yug_api\middleware\security_headers.py", line 83, in dispatch
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\base.py", line 165, in call_next
+    raise app_exc
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\base.py", line 151, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\exceptions.py", line 65, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\routing.py", line 756, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\routing.py", line 776, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\routing.py", line 297, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\routing.py", line 77, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\routing.py", line 72, in app
+    response = await func(request)
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\fastapi\routing.py", line 278, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\fastapi\routing.py", line 191, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\services\yug_api\routers\auth.py", line 181, in login
+    await _enforce_login_ip_limit(request)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\services\yug_api\routers\auth.py", line 114, in _enforce_login_ip_limit
+    allowed, _, reset_ts = await check_rate_limit(
+                           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\services\yug_api\middleware\rate_limit.py", line 82, in check_rate_limit
+    results = await pipe.execute()
+              ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\client.py", line 1567, in execute
+    conn = await self.connection_pool.get_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\connection.py", line 1100, in get_connection
+    await self.ensure_connection(connection)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\connection.py", line 1133, in ensure_connection
+    await connection.connect()
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\connection.py", line 298, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error 22 connecting to localhost:6379. The remote computer refused the network connection.
+ERROR:    Exception in ASGI application
+  + Exception Group Traceback (most recent call last):
+  |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_utils.py", line 87, in collapse_excgroups
+  |     yield
+  |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\base.py", line 190, in __call__
+  |     async with anyio.create_task_group() as task_group:
+  |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\anyio\_backends\_asyncio.py", line 799, in __aexit__
+  |     raise BaseExceptionGroup(
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 411, in run_asgi
+    |     result = await app(  # type: ignore[func-returns-value]
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 69, in __call__
+    |     return await self.app(scope, receive, send)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\fastapi\applications.py", line 1054, in __call__
+    |     await super().__call__(scope, receive, send)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\applications.py", line 123, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    |     raise exc
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    |     await self.app(scope, receive, _send)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\prometheus_fastapi_instrumentator\middleware.py", line 177, in __call__
+    |     raise exc
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\prometheus_fastapi_instrumentator\middleware.py", line 175, in __call__
+    |     await self.app(scope, receive, send_wrapper)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\cors.py", line 85, in __call__
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\base.py", line 189, in __call__
+    |     with collapse_excgroups():
+    |          ^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\contextlib.py", line 158, in __exit__
+    |     self.gen.throw(value)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_utils.py", line 93, in collapse_excgroups
+    |     raise exc
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\base.py", line 191, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\services\yug_api\middleware\security_headers.py", line 83, in dispatch
+    |     response = await call_next(request)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\base.py", line 165, in call_next
+    |     raise app_exc
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\base.py", line 151, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\exceptions.py", line 65, in __call__
+    |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\routing.py", line 756, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\routing.py", line 776, in app
+    |     await route.handle(scope, receive, send)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\routing.py", line 297, in handle
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\routing.py", line 77, in app
+    |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\routing.py", line 72, in app
+    |     response = await func(request)
+    |                ^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\fastapi\routing.py", line 278, in app
+    |     raw_response = await run_endpoint_function(
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\fastapi\routing.py", line 191, in run_endpoint_function
+    |     return await dependant.call(**values)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\services\yug_api\routers\auth.py", line 181, in login
+    |     await _enforce_login_ip_limit(request)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\services\yug_api\routers\auth.py", line 114, in _enforce_login_ip_limit
+    |     allowed, _, reset_ts = await check_rate_limit(
+    |                            ^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\services\yug_api\middleware\rate_limit.py", line 82, in check_rate_limit
+    |     results = await pipe.execute()
+    |               ^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\client.py", line 1567, in execute
+    |     conn = await self.connection_pool.get_connection()
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\connection.py", line 1100, in get_connection
+    |     await self.ensure_connection(connection)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\connection.py", line 1133, in ensure_connection
+    |     await connection.connect()
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\connection.py", line 298, in connect
+    |     raise ConnectionError(self._error_message(e))
+    | redis.exceptions.ConnectionError: Error 22 connecting to localhost:6379. The remote computer refused the network connection.
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 411, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 69, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\fastapi\applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\applications.py", line 123, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\prometheus_fastapi_instrumentator\middleware.py", line 177, in __call__
+    raise exc
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\prometheus_fastapi_instrumentator\middleware.py", line 175, in __call__
+    await self.app(scope, receive, send_wrapper)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\cors.py", line 85, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\base.py", line 189, in __call__
+    with collapse_excgroups():
+         ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_utils.py", line 93, in collapse_excgroups
+    raise exc
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\base.py", line 191, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\services\yug_api\middleware\security_headers.py", line 83, in dispatch
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\base.py", line 165, in call_next
+    raise app_exc
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\base.py", line 151, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\exceptions.py", line 65, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\routing.py", line 756, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\routing.py", line 776, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\routing.py", line 297, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\routing.py", line 77, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\routing.py", line 72, in app
+    response = await func(request)
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\fastapi\routing.py", line 278, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\fastapi\routing.py", line 191, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\services\yug_api\routers\auth.py", line 181, in login
+    await _enforce_login_ip_limit(request)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\services\yug_api\routers\auth.py", line 114, in _enforce_login_ip_limit
+    allowed, _, reset_ts = await check_rate_limit(
+                           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\services\yug_api\middleware\rate_limit.py", line 82, in check_rate_limit
+    results = await pipe.execute()
+              ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\client.py", line 1567, in execute
+    conn = await self.connection_pool.get_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\connection.py", line 1100, in get_connection
+    await self.ensure_connection(connection)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\connection.py", line 1133, in ensure_connection
+    await connection.connect()
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\connection.py", line 298, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error 22 connecting to localhost:6379. The remote computer refused the network connection.
+ERROR:    Exception in ASGI application
+  + Exception Group Traceback (most recent call last):
+  |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_utils.py", line 87, in collapse_excgroups
+  |     yield
+  |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\base.py", line 190, in __call__
+  |     async with anyio.create_task_group() as task_group:
+  |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\anyio\_backends\_asyncio.py", line 799, in __aexit__
+  |     raise BaseExceptionGroup(
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 411, in run_asgi
+    |     result = await app(  # type: ignore[func-returns-value]
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 69, in __call__
+    |     return await self.app(scope, receive, send)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\fastapi\applications.py", line 1054, in __call__
+    |     await super().__call__(scope, receive, send)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\applications.py", line 123, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    |     raise exc
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    |     await self.app(scope, receive, _send)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\prometheus_fastapi_instrumentator\middleware.py", line 177, in __call__
+    |     raise exc
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\prometheus_fastapi_instrumentator\middleware.py", line 175, in __call__
+    |     await self.app(scope, receive, send_wrapper)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\cors.py", line 85, in __call__
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\base.py", line 189, in __call__
+    |     with collapse_excgroups():
+    |          ^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\contextlib.py", line 158, in __exit__
+    |     self.gen.throw(value)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_utils.py", line 93, in collapse_excgroups
+    |     raise exc
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\base.py", line 191, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\services\yug_api\middleware\security_headers.py", line 83, in dispatch
+    |     response = await call_next(request)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\base.py", line 165, in call_next
+    |     raise app_exc
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\base.py", line 151, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\exceptions.py", line 65, in __call__
+    |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\routing.py", line 756, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\routing.py", line 776, in app
+    |     await route.handle(scope, receive, send)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\routing.py", line 297, in handle
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\routing.py", line 77, in app
+    |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\routing.py", line 72, in app
+    |     response = await func(request)
+    |                ^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\fastapi\routing.py", line 278, in app
+    |     raw_response = await run_endpoint_function(
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\fastapi\routing.py", line 191, in run_endpoint_function
+    |     return await dependant.call(**values)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\services\yug_api\routers\auth.py", line 181, in login
+    |     await _enforce_login_ip_limit(request)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\services\yug_api\routers\auth.py", line 114, in _enforce_login_ip_limit
+    |     allowed, _, reset_ts = await check_rate_limit(
+    |                            ^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\services\yug_api\middleware\rate_limit.py", line 82, in check_rate_limit
+    |     results = await pipe.execute()
+    |               ^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\client.py", line 1567, in execute
+    |     conn = await self.connection_pool.get_connection()
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\connection.py", line 1100, in get_connection
+    |     await self.ensure_connection(connection)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\connection.py", line 1133, in ensure_connection
+    |     await connection.connect()
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\connection.py", line 298, in connect
+    |     raise ConnectionError(self._error_message(e))
+    | redis.exceptions.ConnectionError: Error 22 connecting to localhost:6379. The remote computer refused the network connection.
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 411, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 69, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\fastapi\applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\applications.py", line 123, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\prometheus_fastapi_instrumentator\middleware.py", line 177, in __call__
+    raise exc
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\prometheus_fastapi_instrumentator\middleware.py", line 175, in __call__
+    await self.app(scope, receive, send_wrapper)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\cors.py", line 85, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\base.py", line 189, in __call__
+    with collapse_excgroups():
+         ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_utils.py", line 93, in collapse_excgroups
+    raise exc
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\base.py", line 191, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\services\yug_api\middleware\security_headers.py", line 83, in dispatch
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\base.py", line 165, in call_next
+    raise app_exc
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\base.py", line 151, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\exceptions.py", line 65, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\routing.py", line 756, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\routing.py", line 776, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\routing.py", line 297, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\routing.py", line 77, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\routing.py", line 72, in app
+    response = await func(request)
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\fastapi\routing.py", line 278, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\fastapi\routing.py", line 191, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\services\yug_api\routers\auth.py", line 181, in login
+    await _enforce_login_ip_limit(request)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\services\yug_api\routers\auth.py", line 114, in _enforce_login_ip_limit
+    allowed, _, reset_ts = await check_rate_limit(
+                           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\services\yug_api\middleware\rate_limit.py", line 82, in check_rate_limit
+    results = await pipe.execute()
+              ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\client.py", line 1567, in execute
+    conn = await self.connection_pool.get_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\connection.py", line 1100, in get_connection
+    await self.ensure_connection(connection)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\connection.py", line 1133, in ensure_connection
+    await connection.connect()
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\connection.py", line 298, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error 22 connecting to localhost:6379. The remote computer refused the network connection.
+ERROR:    Exception in ASGI application
+  + Exception Group Traceback (most recent call last):
+  |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_utils.py", line 87, in collapse_excgroups
+  |     yield
+  |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\base.py", line 190, in __call__
+  |     async with anyio.create_task_group() as task_group:
+  |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\anyio\_backends\_asyncio.py", line 799, in __aexit__
+  |     raise BaseExceptionGroup(
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 411, in run_asgi
+    |     result = await app(  # type: ignore[func-returns-value]
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 69, in __call__
+    |     return await self.app(scope, receive, send)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\fastapi\applications.py", line 1054, in __call__
+    |     await super().__call__(scope, receive, send)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\applications.py", line 123, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    |     raise exc
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    |     await self.app(scope, receive, _send)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\prometheus_fastapi_instrumentator\middleware.py", line 177, in __call__
+    |     raise exc
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\prometheus_fastapi_instrumentator\middleware.py", line 175, in __call__
+    |     await self.app(scope, receive, send_wrapper)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\cors.py", line 85, in __call__
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\base.py", line 189, in __call__
+    |     with collapse_excgroups():
+    |          ^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\contextlib.py", line 158, in __exit__
+    |     self.gen.throw(value)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_utils.py", line 93, in collapse_excgroups
+    |     raise exc
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\base.py", line 191, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\services\yug_api\middleware\security_headers.py", line 83, in dispatch
+    |     response = await call_next(request)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\base.py", line 165, in call_next
+    |     raise app_exc
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\base.py", line 151, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\exceptions.py", line 65, in __call__
+    |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\routing.py", line 756, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\routing.py", line 776, in app
+    |     await route.handle(scope, receive, send)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\routing.py", line 297, in handle
+    |     await self.app(scope, receive, send)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\routing.py", line 77, in app
+    |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    |     raise exc
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\routing.py", line 72, in app
+    |     response = await func(request)
+    |                ^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\fastapi\routing.py", line 278, in app
+    |     raw_response = await run_endpoint_function(
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\fastapi\routing.py", line 191, in run_endpoint_function
+    |     return await dependant.call(**values)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\services\yug_api\routers\auth.py", line 144, in signup
+    |     await _enforce_signup_ip_limit(request)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\services\yug_api\routers\auth.py", line 94, in _enforce_signup_ip_limit
+    |     allowed, _, reset_ts = await check_rate_limit(
+    |                            ^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\services\yug_api\middleware\rate_limit.py", line 82, in check_rate_limit
+    |     results = await pipe.execute()
+    |               ^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\client.py", line 1567, in execute
+    |     conn = await self.connection_pool.get_connection()
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\connection.py", line 1100, in get_connection
+    |     await self.ensure_connection(connection)
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\connection.py", line 1133, in ensure_connection
+    |     await connection.connect()
+    |   File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\connection.py", line 298, in connect
+    |     raise ConnectionError(self._error_message(e))
+    | redis.exceptions.ConnectionError: Error 22 connecting to localhost:6379. The remote computer refused the network connection.
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 411, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 69, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\fastapi\applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\applications.py", line 123, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\prometheus_fastapi_instrumentator\middleware.py", line 177, in __call__
+    raise exc
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\prometheus_fastapi_instrumentator\middleware.py", line 175, in __call__
+    await self.app(scope, receive, send_wrapper)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\cors.py", line 85, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\base.py", line 189, in __call__
+    with collapse_excgroups():
+         ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_utils.py", line 93, in collapse_excgroups
+    raise exc
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\base.py", line 191, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\services\yug_api\middleware\security_headers.py", line 83, in dispatch
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\base.py", line 165, in call_next
+    raise app_exc
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\base.py", line 151, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\middleware\exceptions.py", line 65, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\routing.py", line 756, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\routing.py", line 776, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\routing.py", line 297, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\routing.py", line 77, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\starlette\routing.py", line 72, in app
+    response = await func(request)
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\fastapi\routing.py", line 278, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\fastapi\routing.py", line 191, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\services\yug_api\routers\auth.py", line 144, in signup
+    await _enforce_signup_ip_limit(request)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\services\yug_api\routers\auth.py", line 94, in _enforce_signup_ip_limit
+    allowed, _, reset_ts = await check_rate_limit(
+                           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\services\yug_api\middleware\rate_limit.py", line 82, in check_rate_limit
+    results = await pipe.execute()
+              ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\client.py", line 1567, in execute
+    conn = await self.connection_pool.get_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\connection.py", line 1100, in get_connection
+    await self.ensure_connection(connection)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\connection.py", line 1133, in ensure_connection
+    await connection.connect()
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\connection.py", line 298, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error 22 connecting to localhost:6379. The remote computer refused the network connection.
+INFO:apscheduler.executors.default:Running job "lifespan.<locals>._snapshot_day (trigger: cron[day_of_week='mon-fri', hour='10', minute='5'], next run at: 2026-06-02 10:05:00 UTC)" (scheduled at 2026-06-01 10:05:00+00:00)
+ERROR:services.yug_api.main:historian: snapshot_day failed
+Traceback (most recent call last):
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\connection.py", line 290, in connect
+    await self.retry.call_with_retry(
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\retry.py", line 59, in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\connection.py", line 723, in _connect
+    reader, writer = await asyncio.open_connection(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\streams.py", line 48, in open_connection
+    transport, _ = await loop.create_connection(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py", line 1137, in create_connection
+    raise exceptions[0]
+  File "C:\Users\Len\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py", line 1107, in create_connection
+    sock = await self._connect_sock(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py", line 1010, in _connect_sock
+    await self.sock_connect(sock, address)
+  File "C:\Users\Len\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\proactor_events.py", line 729, in sock_connect
+    return await self._proactor.connect(sock, address)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\windows_events.py", line 803, in _poll
+    value = callback(transferred, key, ov)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\windows_events.py", line 599, in finish_connect
+    ov.getresult()
+ConnectionRefusedError: [WinError 1225] The remote computer refused the network connection
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\services\yug_api\main.py", line 296, in _snapshot_day
+    record = await historian.snapshot_day(umsv_store)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\services\yug_api\historian\historian.py", line 301, in snapshot_day
+    await self.write_day_record(record)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\services\yug_api\historian\historian.py", line 114, in write_day_record
+    await self._redis.setex(key, self._DAY_TTL_SEC, json.dumps(payload))
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\client.py", line 641, in execute_command
+    conn = self.connection or await pool.get_connection()
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\connection.py", line 1100, in get_connection
+    await self.ensure_connection(connection)
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\connection.py", line 1133, in ensure_connection
+    await connection.connect()
+  File "C:\Users\Len\OneDrive\Desktop\YugV1-Windows\Yug V1\backend\.venv-win\Lib\site-packages\redis\asyncio\connection.py", line 298, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error 22 connecting to localhost:6379. The remote computer refused the network connection.
+INFO:apscheduler.executors.default:Job "lifespan.<locals>._snapshot_day (trigger: cron[day_of_week='mon-fri', hour='10', minute='5'], next run at: 2026-06-02 10:05:00 UTC)" executed successfully
+INFO:apscheduler.executors.default:Running job "lifespan.<locals>._sample_eod_iv (trigger: cron[day_of_week='mon-fri', hour='10', minute='10'], next run at: 2026-06-02 10:10:00 UTC)" (scheduled at 2026-06-01 10:10:00+00:00)
+INFO:services.yug_api.main:greeks: EOD IV samples appended
+INFO:apscheduler.executors.default:Job "lifespan.<locals>._sample_eod_iv (trigger: cron[day_of_week='mon-fri', hour='10', minute='10'], next run at: 2026-06-02 10:10:00 UTC)" executed successfully

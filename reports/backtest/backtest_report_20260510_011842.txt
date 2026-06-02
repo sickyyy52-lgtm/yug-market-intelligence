@@ -1,0 +1,71 @@
+============================================================
+  Yug Production Readiness Report — 5-Year Backtest
+============================================================
+  Run Date : 2026-05-10 01:18:42
+  Period   : 2020-01-01  →  2024-12-30
+  Markets  : NIFTY_INDEX, BANKNIFTY_INDEX, SENSEX_INDEX
+  Total Days: 3,855
+  Mode     : DEGRADED (launch config)
+
+════════════════════════════════════════════════════════════
+  HEADLINE METRICS  ← must all be GREEN to ship
+════════════════════════════════════════════════════════════
+  Metric                                     Target    Actual  Status
+  ────────────────────────────────────────────────────────
+  Overall directional accuracy                ≥ 60%     84.8%  ✓
+  Stand Aside avoidance value               ≥ +0.5%    +1.43%  ✓
+  Comfort range hit rate                      ≥ 75%     75.9%  ✓
+  Strength monotonicity                    required       YES  ✓
+  Guardian EW precision                       ≥ 70%     90.1%  ✓
+  Guardian EW recall (vol events)             ≥ 80%     79.5%  ✗
+  False alarm rate per day                    ≤ 0.5     0.020  ✓
+  Signal state distribution sanity         ~25% each  B:37% Be:30% N:13% SA:21%  ✓
+
+════════════════════════════════════════════════════════════
+  DETAILED BREAKDOWNS
+════════════════════════════════════════════════════════════
+
+  Per-Year Directional Accuracy:
+  Year       Days    Accuracy   Comfort Hit    SA %
+  ──────────────────────────────────────────────
+  2020(COVID stress)         774      82.6%        63.8%  40.7%
+  2021(bull market)          771      82.0%        86.1%   9.3%
+  2022(rate cycle)           768      85.1%        73.3%  23.2%
+  2023(choppy)               768      88.3%        80.1%  13.3%
+  2024(election)             774      85.8%        76.2%  17.4%
+
+  Per-Regime Directional Accuracy:
+  Regime             Days    Accuracy   Comfort Hit
+  ────────────────────────────────────────────────
+  COMPRESSION        1185      83.5%        89.2%
+  NORMAL             1422      89.7%        79.6%
+  EXPANSION           930      86.3%        62.5%
+  PANIC               318      36.1%        49.1%
+
+  Per-State Performance:
+  State           Days   Accuracy   Avg Correct Ret   Avg Wrong Ret
+  ──────────────────────────────────────────────────────────────
+  BULLISH         1416     85.2%          +0.785%        -0.209%
+  BEARISH         1141     78.6%          -0.693%        +0.277%
+  NEUTRAL          496     98.0%          -0.001%        +1.112%
+  STAND_ASIDE      802          —  avoidance: +2.017%
+
+  Strength Band Accuracy (monotonicity check):
+  Bucket          Count    Accuracy
+  ──────────────────────────────────
+  MODERATE         1246      72.6%
+  STRONG           1807      93.2%
+
+════════════════════════════════════════════════════════════
+  GATE DECISION
+════════════════════════════════════════════════════════════
+  Checks passed: 7/8
+
+  ✗ RECALIBRATION REQUIRED — return to Checkpoint 04
+
+  Specific issues:
+    • Guardian recall 79.5% < 80% — lower detection threshold
+
+  Founder Sign-Off: ____________________ Date: __________
+
+============================================================

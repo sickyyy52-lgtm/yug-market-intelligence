@@ -1,0 +1,39 @@
+{
+  "year": 2026,
+  "source": "RBI / FOMC / Indian Union Budget published schedules (refresh annually)",
+  "note": "All times in IST. Blackout window is ±15 minutes around the scheduled time.",
+  "events": [
+    {"date": "2026-02-01", "time": "11:00", "name": "Union Budget 2026-27",
+     "category": "BUDGET",  "affected_markets": ["NIFTY_INDEX", "BANKNIFTY_INDEX", "SENSEX_INDEX"]},
+
+    {"date": "2026-02-06", "time": "10:00", "name": "RBI Monetary Policy",
+     "category": "RBI",     "affected_markets": ["NIFTY_INDEX", "BANKNIFTY_INDEX", "SENSEX_INDEX"]},
+    {"date": "2026-04-08", "time": "10:00", "name": "RBI Monetary Policy",
+     "category": "RBI",     "affected_markets": ["NIFTY_INDEX", "BANKNIFTY_INDEX", "SENSEX_INDEX"]},
+    {"date": "2026-06-05", "time": "10:00", "name": "RBI Monetary Policy",
+     "category": "RBI",     "affected_markets": ["NIFTY_INDEX", "BANKNIFTY_INDEX", "SENSEX_INDEX"]},
+    {"date": "2026-08-06", "time": "10:00", "name": "RBI Monetary Policy",
+     "category": "RBI",     "affected_markets": ["NIFTY_INDEX", "BANKNIFTY_INDEX", "SENSEX_INDEX"]},
+    {"date": "2026-10-01", "time": "10:00", "name": "RBI Monetary Policy",
+     "category": "RBI",     "affected_markets": ["NIFTY_INDEX", "BANKNIFTY_INDEX", "SENSEX_INDEX"]},
+    {"date": "2026-12-04", "time": "10:00", "name": "RBI Monetary Policy",
+     "category": "RBI",     "affected_markets": ["NIFTY_INDEX", "BANKNIFTY_INDEX", "SENSEX_INDEX"]},
+
+    {"date": "2026-01-29", "time": "00:30", "name": "Fed FOMC Decision",
+     "category": "FED",     "affected_markets": ["NIFTY_INDEX", "BANKNIFTY_INDEX", "SENSEX_INDEX"]},
+    {"date": "2026-03-19", "time": "23:30", "name": "Fed FOMC Decision",
+     "category": "FED",     "affected_markets": ["NIFTY_INDEX", "BANKNIFTY_INDEX", "SENSEX_INDEX"]},
+    {"date": "2026-05-01", "time": "00:00", "name": "Fed FOMC Decision",
+     "category": "FED",     "affected_markets": ["NIFTY_INDEX", "BANKNIFTY_INDEX", "SENSEX_INDEX"]},
+    {"date": "2026-06-19", "time": "00:00", "name": "Fed FOMC Decision",
+     "category": "FED",     "affected_markets": ["NIFTY_INDEX", "BANKNIFTY_INDEX", "SENSEX_INDEX"]},
+    {"date": "2026-08-01", "time": "00:00", "name": "Fed FOMC Decision",
+     "category": "FED",     "affected_markets": ["NIFTY_INDEX", "BANKNIFTY_INDEX", "SENSEX_INDEX"]},
+    {"date": "2026-09-18", "time": "23:30", "name": "Fed FOMC Decision",
+     "category": "FED",     "affected_markets": ["NIFTY_INDEX", "BANKNIFTY_INDEX", "SENSEX_INDEX"]},
+    {"date": "2026-11-06", "time": "00:00", "name": "Fed FOMC Decision",
+     "category": "FED",     "affected_markets": ["NIFTY_INDEX", "BANKNIFTY_INDEX", "SENSEX_INDEX"]},
+    {"date": "2026-12-17", "time": "00:30", "name": "Fed FOMC Decision",
+     "category": "FED",     "affected_markets": ["NIFTY_INDEX", "BANKNIFTY_INDEX", "SENSEX_INDEX"]}
+  ]
+}

@@ -1,0 +1,143 @@
+JWT_PRIVATE_KEY not configured — generating ephemeral RSA key. Tokens will NOT survive restarts. Set JWT_PRIVATE_KEY for production.
+VAPID_PRIVATE_KEY not configured — generating ephemeral key. Push subscriptions will break on restart. Set VAPID_PRIVATE_KEY for production.
+INFO:     Started server process [9872]
+INFO:     Waiting for application startup.
+INFO:services.yug_api.main:admin: ensured admin user adityashelar1206@gmail.com
+INFO:services.yug_api.main:market_session: stability + historian + greeks + audit + feed_health configured
+INFO:services.yug_api.main:market_session: current state = EVENING_DIGEST
+INFO:services.yug_api.main:Yug API started — engine pipeline running
+INFO:services.yug_api.main:dhan_feed: DHAN_CLIENT_ID not set — live feed disabled (dev mode)
+INFO:apscheduler.scheduler:Adding job tentatively -- it will be properly scheduled when the scheduler starts
+INFO:apscheduler.scheduler:Adding job tentatively -- it will be properly scheduled when the scheduler starts
+INFO:apscheduler.scheduler:Adding job tentatively -- it will be properly scheduled when the scheduler starts
+INFO:apscheduler.scheduler:Adding job tentatively -- it will be properly scheduled when the scheduler starts
+INFO:apscheduler.scheduler:Adding job tentatively -- it will be properly scheduled when the scheduler starts
+INFO:apscheduler.scheduler:Adding job tentatively -- it will be properly scheduled when the scheduler starts
+INFO:apscheduler.scheduler:Adding job tentatively -- it will be properly scheduled when the scheduler starts
+INFO:apscheduler.scheduler:Adding job tentatively -- it will be properly scheduled when the scheduler starts
+INFO:apscheduler.scheduler:Adding job tentatively -- it will be properly scheduled when the scheduler starts
+INFO:apscheduler.scheduler:Adding job tentatively -- it will be properly scheduled when the scheduler starts
+INFO:apscheduler.scheduler:Adding job tentatively -- it will be properly scheduled when the scheduler starts
+INFO:apscheduler.scheduler:Added job "_push_daily_brief" to job store "default"
+INFO:apscheduler.scheduler:Added job "lifespan.<locals>._remind_dhan_token_rotation" to job store "default"
+INFO:apscheduler.scheduler:Added job "lifespan.<locals>._freeze_all_markets" to job store "default"
+INFO:apscheduler.scheduler:Added job "lifespan.<locals>._snapshot_day" to job store "default"
+INFO:apscheduler.scheduler:Added job "lifespan.<locals>._snapshot_week" to job store "default"
+INFO:apscheduler.scheduler:Added job "lifespan.<locals>._fetch_cues_for_today" to job store "default"
+INFO:apscheduler.scheduler:Added job "lifespan.<locals>._fetch_news_for_today" to job store "default"
+INFO:apscheduler.scheduler:Added job "lifespan.<locals>._fetch_news_for_today" to job store "default"
+INFO:apscheduler.scheduler:Added job "lifespan.<locals>._fetch_cues_for_today" to job store "default"
+INFO:apscheduler.scheduler:Added job "lifespan.<locals>._sample_eod_iv" to job store "default"
+INFO:apscheduler.scheduler:Added job "lifespan.<locals>._generate_daily_insights" to job store "default"
+INFO:apscheduler.scheduler:Scheduler started
+INFO:services.yug_api.main:push: daily brief scheduler started (fires 03:00 UTC / 08:30 IST)
+INFO:services.yug_api.main:market_session: close-freeze hook scheduled (fires 10:00 UTC / 15:30 IST)
+INFO:services.yug_api.dhan_chain_cache:dhan_chain_cache: refresh loop started (interval=60s)
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+WARNING:services.yug_api.historian.news_rss:news_rss: ALL 5 sources failed — no headlines this cycle
+INFO:services.yug_api.main:news_rss: stored 0 headlines for 2026-06-01
+JWT_PRIVATE_KEY not configured — generating ephemeral RSA key. Tokens will NOT survive restarts. Set JWT_PRIVATE_KEY for production.
+VAPID_PRIVATE_KEY not configured — generating ephemeral key. Push subscriptions will break on restart. Set VAPID_PRIVATE_KEY for production.
+INFO:     Started server process [14840]
+INFO:     Waiting for application startup.
+INFO:services.yug_api.main:admin: ensured admin user adityashelar1206@gmail.com
+INFO:services.yug_api.main:market_session: stability + historian + greeks + audit + feed_health configured
+INFO:services.yug_api.main:market_session: current state = EVENING_DIGEST
+INFO:services.yug_api.main:Yug API started — engine pipeline running
+INFO:services.yug_api.main:dhan_feed: DHAN_CLIENT_ID not set — live feed disabled (dev mode)
+INFO:apscheduler.scheduler:Adding job tentatively -- it will be properly scheduled when the scheduler starts
+INFO:apscheduler.scheduler:Adding job tentatively -- it will be properly scheduled when the scheduler starts
+INFO:apscheduler.scheduler:Adding job tentatively -- it will be properly scheduled when the scheduler starts
+INFO:apscheduler.scheduler:Adding job tentatively -- it will be properly scheduled when the scheduler starts
+INFO:apscheduler.scheduler:Adding job tentatively -- it will be properly scheduled when the scheduler starts
+INFO:apscheduler.scheduler:Adding job tentatively -- it will be properly scheduled when the scheduler starts
+INFO:apscheduler.scheduler:Adding job tentatively -- it will be properly scheduled when the scheduler starts
+INFO:apscheduler.scheduler:Adding job tentatively -- it will be properly scheduled when the scheduler starts
+INFO:apscheduler.scheduler:Adding job tentatively -- it will be properly scheduled when the scheduler starts
+INFO:apscheduler.scheduler:Adding job tentatively -- it will be properly scheduled when the scheduler starts
+INFO:apscheduler.scheduler:Adding job tentatively -- it will be properly scheduled when the scheduler starts
+INFO:apscheduler.scheduler:Added job "_push_daily_brief" to job store "default"
+INFO:apscheduler.scheduler:Added job "lifespan.<locals>._remind_dhan_token_rotation" to job store "default"
+INFO:apscheduler.scheduler:Added job "lifespan.<locals>._freeze_all_markets" to job store "default"
+INFO:apscheduler.scheduler:Added job "lifespan.<locals>._snapshot_day" to job store "default"
+INFO:apscheduler.scheduler:Added job "lifespan.<locals>._snapshot_week" to job store "default"
+INFO:apscheduler.scheduler:Added job "lifespan.<locals>._fetch_cues_for_today" to job store "default"
+INFO:apscheduler.scheduler:Added job "lifespan.<locals>._fetch_news_for_today" to job store "default"
+INFO:apscheduler.scheduler:Added job "lifespan.<locals>._fetch_news_for_today" to job store "default"
+INFO:apscheduler.scheduler:Added job "lifespan.<locals>._fetch_cues_for_today" to job store "default"
+INFO:apscheduler.scheduler:Added job "lifespan.<locals>._sample_eod_iv" to job store "default"
+INFO:apscheduler.scheduler:Added job "lifespan.<locals>._generate_daily_insights" to job store "default"
+INFO:apscheduler.scheduler:Scheduler started
+INFO:services.yug_api.main:push: daily brief scheduler started (fires 03:00 UTC / 08:30 IST)
+INFO:services.yug_api.main:market_session: close-freeze hook scheduled (fires 10:00 UTC / 15:30 IST)
+INFO:services.yug_api.dhan_chain_cache:dhan_chain_cache: refresh loop started (interval=60s)
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:httpx:HTTP Request: GET https://www.thehindubusinessline.com/markets/feeder/default.rss "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://www.livemint.com/rss/companies "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://www.livemint.com/rss/markets "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://www.moneycontrol.com/rss/marketreports.xml "HTTP/1.1 403 Forbidden"
+INFO:services.yug_api.historian.news_rss:news_rss: 4/5 sources OK \u2192 12 unique headlines
+INFO:services.yug_api.main:news_rss: stored 12 headlines for 2026-06-01
+INFO:services.yug_api.routers.auth:AUTH_DEBUG login_lookup email=adityashelar1206@gmail.com user_exists=True email_verified=True stored_hash_exists=True redis_index_key=user_email:adityashelar1206@gmail.com user_key=user:817d4499-84bc-4f3e-ba94-cc6628645d30
+INFO:services.yug_api.routers.auth:AUTH_DEBUG password_check email=adityashelar1206@gmail.com password_match=True
+INFO:yug.audit:login
+INFO:services.yug_api.routers.auth:AUTH_DEBUG login_lookup email=adityashelar1206@gmail.com user_exists=True email_verified=True stored_hash_exists=True redis_index_key=user_email:adityashelar1206@gmail.com user_key=user:817d4499-84bc-4f3e-ba94-cc6628645d30
+INFO:services.yug_api.routers.auth:AUTH_DEBUG password_check email=adityashelar1206@gmail.com password_match=True
+INFO:yug.audit:login
+INFO:services.yug_api.routers.auth:AUTH_DEBUG login_lookup email=adityashelar1206@gmail.com user_exists=True email_verified=True stored_hash_exists=True redis_index_key=user_email:adityashelar1206@gmail.com user_key=user:817d4499-84bc-4f3e-ba94-cc6628645d30
+INFO:services.yug_api.routers.auth:AUTH_DEBUG password_check email=adityashelar1206@gmail.com password_match=True
+INFO:yug.audit:login
+INFO:services.yug_api.routers.auth:AUTH_DEBUG login_lookup email=adityashelar1206@gmail.com user_exists=True email_verified=True stored_hash_exists=True redis_index_key=user_email:adityashelar1206@gmail.com user_key=user:817d4499-84bc-4f3e-ba94-cc6628645d30
+INFO:services.yug_api.routers.auth:AUTH_DEBUG password_check email=adityashelar1206@gmail.com password_match=True
+INFO:yug.audit:login
+INFO:services.yug_api.routers.auth:AUTH_DEBUG login_lookup email=adityashelar1206@gmail.com user_exists=True email_verified=True stored_hash_exists=True redis_index_key=user_email:adityashelar1206@gmail.com user_key=user:817d4499-84bc-4f3e-ba94-cc6628645d30
+INFO:services.yug_api.routers.auth:AUTH_DEBUG password_check email=adityashelar1206@gmail.com password_match=True
+INFO:yug.audit:login
+INFO:services.yug_api.routers.auth:AUTH_DEBUG login_lookup email=adityashelar1206@gmail.com user_exists=True email_verified=True stored_hash_exists=True redis_index_key=user_email:adityashelar1206@gmail.com user_key=user:817d4499-84bc-4f3e-ba94-cc6628645d30
+INFO:services.yug_api.routers.auth:AUTH_DEBUG password_check email=adityashelar1206@gmail.com password_match=True
+INFO:yug.audit:login
+INFO:services.yug_api.routers.auth:AUTH_DEBUG login_lookup email=adityashelar1206@gmail.com user_exists=True email_verified=True stored_hash_exists=True redis_index_key=user_email:adityashelar1206@gmail.com user_key=user:817d4499-84bc-4f3e-ba94-cc6628645d30
+INFO:services.yug_api.routers.auth:AUTH_DEBUG password_check email=adityashelar1206@gmail.com password_match=True
+INFO:yug.audit:login
+INFO:services.yug_api.routers.auth:AUTH_DEBUG login_lookup email=adityashelar1206@gmail.com user_exists=True email_verified=True stored_hash_exists=True redis_index_key=user_email:adityashelar1206@gmail.com user_key=user:817d4499-84bc-4f3e-ba94-cc6628645d30
+INFO:services.yug_api.routers.auth:AUTH_DEBUG password_check email=adityashelar1206@gmail.com password_match=True
+INFO:yug.audit:login
+INFO:services.yug_api.routers.auth:AUTH_DEBUG login_lookup email=adityashelar1206@gmail.com user_exists=True email_verified=True stored_hash_exists=True redis_index_key=user_email:adityashelar1206@gmail.com user_key=user:817d4499-84bc-4f3e-ba94-cc6628645d30
+INFO:services.yug_api.routers.auth:AUTH_DEBUG password_check email=adityashelar1206@gmail.com password_match=True
+INFO:yug.audit:login
+INFO:services.yug_api.routers.auth:AUTH_DEBUG login_lookup email=shreyashm619@gmail.com user_exists=True email_verified=True stored_hash_exists=True redis_index_key=user_email:shreyashm619@gmail.com user_key=user:b492bf8a-010e-4577-8fd3-4d15c9b10935
+INFO:services.yug_api.routers.auth:AUTH_DEBUG password_check email=shreyashm619@gmail.com password_match=True
+INFO:yug.audit:login
+INFO:services.yug_api.routers.auth:AUTH_DEBUG login_lookup email=shreyashm619@gmail.com user_exists=True email_verified=True stored_hash_exists=True redis_index_key=user_email:shreyashm619@gmail.com user_key=user:b492bf8a-010e-4577-8fd3-4d15c9b10935
+INFO:services.yug_api.routers.auth:AUTH_DEBUG password_check email=shreyashm619@gmail.com password_match=True
+INFO:yug.audit:login
+INFO:services.yug_api.routers.auth:AUTH_DEBUG login_lookup email=shreyashm619@gmail.com user_exists=True email_verified=True stored_hash_exists=True redis_index_key=user_email:shreyashm619@gmail.com user_key=user:b492bf8a-010e-4577-8fd3-4d15c9b10935
+INFO:services.yug_api.routers.auth:AUTH_DEBUG password_check email=shreyashm619@gmail.com password_match=True
+INFO:yug.audit:login
+INFO:services.yug_api.routers.auth:AUTH_DEBUG login_lookup email=shreyashm619@gmail.com user_exists=True email_verified=True stored_hash_exists=True redis_index_key=user_email:shreyashm619@gmail.com user_key=user:b492bf8a-010e-4577-8fd3-4d15c9b10935
+INFO:services.yug_api.routers.auth:AUTH_DEBUG password_check email=shreyashm619@gmail.com password_match=False
+INFO:yug.audit:auth_rejected
+INFO:services.yug_api.routers.auth:AUTH_DEBUG login_lookup email=shreyashm619@gmail.com user_exists=True email_verified=True stored_hash_exists=True redis_index_key=user_email:shreyashm619@gmail.com user_key=user:b492bf8a-010e-4577-8fd3-4d15c9b10935
+INFO:services.yug_api.routers.auth:AUTH_DEBUG password_check email=shreyashm619@gmail.com password_match=False
+INFO:yug.audit:auth_rejected
+INFO:services.yug_api.routers.auth:AUTH_DEBUG login_lookup email=shreyashm619@gmail.com user_exists=True email_verified=True stored_hash_exists=True redis_index_key=user_email:shreyashm619@gmail.com user_key=user:b492bf8a-010e-4577-8fd3-4d15c9b10935
+INFO:services.yug_api.routers.auth:AUTH_DEBUG password_check email=shreyashm619@gmail.com password_match=True
+INFO:yug.audit:login
+INFO:services.yug_api.routers.auth:AUTH_DEBUG login_lookup email=shreyashm619@gmail.com user_exists=True email_verified=True stored_hash_exists=True redis_index_key=user_email:shreyashm619@gmail.com user_key=user:b492bf8a-010e-4577-8fd3-4d15c9b10935
+INFO:services.yug_api.routers.auth:AUTH_DEBUG password_check email=shreyashm619@gmail.com password_match=True
+INFO:yug.audit:login
+INFO:services.yug_api.routers.auth:AUTH_DEBUG login_lookup email=shreyashm619@gmail.com user_exists=True email_verified=True stored_hash_exists=True redis_index_key=user_email:shreyashm619@gmail.com user_key=user:b492bf8a-010e-4577-8fd3-4d15c9b10935
+INFO:services.yug_api.routers.auth:AUTH_DEBUG password_check email=shreyashm619@gmail.com password_match=True
+INFO:yug.audit:login
+INFO:services.yug_api.routers.auth:AUTH_DEBUG login_lookup email=adityashelar1206@gmail.com user_exists=True email_verified=True stored_hash_exists=True redis_index_key=user_email:adityashelar1206@gmail.com user_key=user:817d4499-84bc-4f3e-ba94-cc6628645d30
+INFO:services.yug_api.routers.auth:AUTH_DEBUG password_check email=adityashelar1206@gmail.com password_match=False
+INFO:yug.audit:auth_rejected
+INFO:services.yug_api.routers.auth:AUTH_DEBUG login_lookup email=adityashelar1206@gmail.com user_exists=True email_verified=True stored_hash_exists=True redis_index_key=user_email:adityashelar1206@gmail.com user_key=user:817d4499-84bc-4f3e-ba94-cc6628645d30
+INFO:services.yug_api.routers.auth:AUTH_DEBUG password_check email=adityashelar1206@gmail.com password_match=True
+INFO:yug.audit:login
+INFO:services.yug_api.routers.auth:AUTH_DEBUG login_lookup email=shreyashm619@gmail.com user_exists=True email_verified=True stored_hash_exists=True redis_index_key=user_email:shreyashm619@gmail.com user_key=user:b492bf8a-010e-4577-8fd3-4d15c9b10935
+INFO:services.yug_api.routers.auth:AUTH_DEBUG password_check email=shreyashm619@gmail.com password_match=True
+INFO:yug.audit:login

@@ -1,0 +1,19 @@
+INFO:     127.0.0.1:58485 - "GET /docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56413 - "POST /api/v1/auth/signup HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56412 - "POST /api/v1/auth/signup HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56422 - "POST /api/v1/auth/signup HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65408 - "POST /api/v1/auth/signup HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65409 - "POST /api/v1/auth/signup HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51430 - "POST /api/v1/auth/signup HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:51431 - "POST /api/v1/auth/signup HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:51431 - "POST /api/v1/auth/signup HTTP/1.1" 429 Too Many Requests
+INFO:     11.22.33.44:0 - "GET /api/v1/market/clock HTTP/1.1" 200 OK
+INFO:     11.22.33.44:0 - "POST /api/v1/auth/signup HTTP/1.1" 200 OK
+INFO:     11.22.33.44:0 - "GET /api/v1/brief HTTP/1.1" 500 Internal Server Error
+INFO:     11.22.33.44:0 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     11.22.33.44:0 - "GET /api/v1/brief HTTP/1.1" 500 Internal Server Error
+INFO:     11.22.33.44:0 - "GET /api/v1/market/clock HTTP/1.1" 200 OK
+INFO:     11.22.33.44:0 - "GET /api/v1/brief HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:55098 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55952 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55952 - "GET /api/v1/brief HTTP/1.1" 500 Internal Server Error

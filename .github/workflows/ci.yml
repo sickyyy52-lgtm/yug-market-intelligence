@@ -1,0 +1,68 @@
+# CI for the Render deploy path.
+#
+# Render handles actual deployment automatically on every push to `main`
+# (see render.yaml → autoDeploy: true).  This workflow just runs tests on
+# every push/PR so broken code never reaches Render.
+#
+# The old AWS-targeted workflows (deploy-backend.yml, deploy-frontend.yml)
+# remain in this directory for reference but should be disabled/deleted
+# once you're confident on Render.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend-tests:
+    name: Backend pytest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        working-directory: backend
+        run: |
+          pip install poetry==1.8.3
+          poetry config virtualenvs.create false
+          poetry install --no-interaction --no-ansi
+
+      - name: Run tests
+        working-directory: backend
+        run: pytest tests/ -q --tb=short
+
+  frontend-build:
+    name: Frontend typecheck + build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install
+        working-directory: frontend
+        run: npm ci
+
+      - name: Type check
+        working-directory: frontend
+        run: npm run typecheck
+
+      - name: Build (production)
+        working-directory: frontend
+        env:
+          VITE_API_BASE_URL: https://api.example.com   # placeholder for build-time
+        run: npm run build

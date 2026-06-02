@@ -1,0 +1,27 @@
+{
+  "year": 2026,
+  "source": "NSE/BSE trading holiday calendar 2026 (must be refreshed annually each November)",
+  "last_updated": "2026-05-17",
+  "holidays": [
+    {"date": "2026-01-26", "name": "Republic Day",          "exchanges": ["NSE", "BSE"]},
+    {"date": "2026-02-19", "name": "Mahashivratri",         "exchanges": ["NSE", "BSE"]},
+    {"date": "2026-03-04", "name": "Holi",                  "exchanges": ["NSE", "BSE"]},
+    {"date": "2026-03-31", "name": "Id-Ul-Fitr",            "exchanges": ["NSE", "BSE"]},
+    {"date": "2026-04-03", "name": "Good Friday",           "exchanges": ["NSE", "BSE"]},
+    {"date": "2026-04-14", "name": "Dr. Ambedkar Jayanti",  "exchanges": ["NSE", "BSE"]},
+    {"date": "2026-05-01", "name": "Maharashtra Day",       "exchanges": ["NSE", "BSE"]},
+    {"date": "2026-05-27", "name": "Buddha Purnima",        "exchanges": ["NSE", "BSE"]},
+    {"date": "2026-06-17", "name": "Bakri Id",              "exchanges": ["NSE", "BSE"]},
+    {"date": "2026-07-17", "name": "Moharram",              "exchanges": ["NSE", "BSE"]},
+    {"date": "2026-08-15", "name": "Independence Day",      "exchanges": ["NSE", "BSE"]},
+    {"date": "2026-08-27", "name": "Ganesh Chaturthi",      "exchanges": ["NSE", "BSE"]},
+    {"date": "2026-10-02", "name": "Gandhi Jayanti",        "exchanges": ["NSE", "BSE"]},
+    {"date": "2026-10-20", "name": "Diwali Laxmi Pujan",    "exchanges": ["NSE", "BSE"]},
+    {"date": "2026-10-21", "name": "Diwali Balipratipada",  "exchanges": ["NSE", "BSE"]},
+    {"date": "2026-11-05", "name": "Guru Nanak Jayanti",    "exchanges": ["NSE", "BSE"]},
+    {"date": "2026-12-25", "name": "Christmas",             "exchanges": ["NSE", "BSE"]}
+  ],
+  "special_sessions": [
+    {"date": "2026-10-20", "name": "Diwali Muhurat trading", "start": "18:00", "end": "19:15", "type": "MUHURAT"}
+  ]
+}
