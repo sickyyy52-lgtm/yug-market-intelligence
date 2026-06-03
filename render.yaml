@@ -22,8 +22,8 @@ services:
     plan: starter             # 0.5 CPU, 512 MB — enough for beta
     region: singapore         # Closest to India for low Dhan WS latency
     branch: main
-    rootDir: .
-    dockerfilePath: ./backend/Dockerfile
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
     dockerContext: .
     healthCheckPath: /health
     autoDeploy: true
