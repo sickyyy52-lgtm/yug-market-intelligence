@@ -60,9 +60,7 @@ services:
         sync: false           # If unset, system uses static fallback content
 
       # ── JWT signing — generate with: openssl genrsa -out private.pem 2048 ─
-      - key: JWT_PRIVATE_KEY_PEM
-        sync: false
-      - key: JWT_PUBLIC_KEY_PEM
+      - key: JWT_PRIVATE_KEY
         sync: false
 
       # ── Web Push (VAPID) — generate with `npx web-push generate-vapid-keys` ─
